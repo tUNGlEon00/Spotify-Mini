@@ -1,0 +1,1097 @@
+/* =====================================================
+   1. RESET & GLOBAL
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+
+/* =====================================================
+   2. MAIN LAYOUT
+===================================================== */
+
+.container {
+    height: calc(100vh - 90px);
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    background: #121212;
+    width: 70%;
+    border-radius: 8px;
+    margin: 5px;
+    overflow: hidden;
+    min-width: 0;
+    min-height: 0;
+}
+
+
+/* =====================================================
+   3. TOPBAR
+===================================================== */
+
+.topbar {
+    display: flex;
+    height: 75px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    flex-shrink: 0;
+}
+
+.logo {
+    color: #1ed760;
+    margin-left: 15px;
+}
+
+
+/* 3.1 Navigation */
+
+.nagivation {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+/* 3.2 Home button */
+
+.home-btn {
+    width: 48px;
+    height: 48px;
+    background: #242424;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.2s;
+}
+
+.home-btn i {
+    font-size: 22px;
+}
+
+.home-btn:hover {
+    background: #333;
+    transform: scale(1.05);
+}
+
+
+/* 3.3 Search box */
+
+.search-container {
+    position: relative;
+    width: 100%;
+}
+
+.search-box {
+    width: 350px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    background: #242424;
+    border-radius: 30px;
+    padding: 0 15px;
+    gap: 12px;
+    border: 1px solid transparent;
+    transition: 0.2s;
+}
+
+.search-box:hover {
+    background: #333;
+    border-color: #555;
+}
+
+.search-box:focus-within {
+    border-color: white;
+    background: #333;
+}
+
+.search-icon {
+    font-size: 20px;
+    color: #b3b3b3;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 14px;
+}
+
+.search-box input::placeholder {
+    color: #b3b3b3;
+}
+
+.clear-btn {
+    display: none;
+    background: transparent;
+    border: none;
+    color: #b3b3b3;
+    cursor: pointer;
+}
+
+.clear-btn:hover {
+    color: white;
+}
+
+
+/* 3.4 Search results */
+
+.search-results {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    max-height: 400px;
+    overflow-y: auto;
+    background: #181818;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 10px;
+    z-index: 1000;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.search-results.show {
+    display: block;
+}
+
+.search-result-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.search-result-item:hover {
+    background: #282828;
+}
+
+.search-result-item img {
+    width: 45px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.search-result-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-result-info h4 {
+    color: white;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.search-result-info p {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.search-result-message {
+    color: #aaa;
+    font-size: 13px;
+    padding: 12px;
+    text-align: center;
+}
+
+
+/* 3.5 Account */
+
+.account {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.account span {
+    color: #b3b3b3;
+    font-size: 14px;
+}
+
+.account a {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 9px 16px;
+    border-radius: 20px;
+    transition: 0.2s;
+}
+
+.account a:hover {
+    color: #1ed760;
+}
+
+.account a:last-child {
+    background-color: #1ed760;
+    color: black;
+}
+
+.account a:last-child:hover {
+    background-color: #3be477;
+    transform: scale(1.03);
+}
+
+
+/* =====================================================
+   4. SIDEBAR & LIBRARY
+===================================================== */
+
+.side-bar {
+    width: 30%;
+    display: flex;
+    background: #121212;
+    border-radius: 8px;
+    margin: 5px;
+    overflow: hidden;
+    flex-direction: column;
+    flex-shrink: 0;
+    min-height: 0;
+}
+
+
+/* 4.1 Library header */
+
+.library {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 65px;
+    padding: 0 10px;
+}
+
+
+/* 4.2 Create button */
+
+.create-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 20px;
+    color: #b3b3b3;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.create-btn i {
+    font-size: 18px;
+}
+
+.create-btn:hover {
+    color: white;
+    background: #242424;
+}
+
+
+/* 4.3 Library navigation */
+
+.list {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.library-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 10px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: #b3b3b3;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.2s;
+}
+
+.library-item i {
+    font-size: 20px;
+}
+
+.library-item:hover {
+    color: white;
+}
+
+.library-item.active {
+    color: white;
+}
+
+
+/* 4.4 Library content */
+
+.library-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.library-content {
+    display: none;
+    margin-top: 10px;
+    padding: 5px;
+}
+
+.library-content.active {
+    display: block;
+}
+
+
+/* 4.5 Library songs */
+
+.library-song {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.library-song:hover {
+    background: #242424;
+}
+
+.library-cover {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #4b286d;
+    border-radius: 5px;
+}
+
+.library-cover i {
+    font-size: 20px;
+    color: white;
+}
+
+.playlist-cover {
+    background: #267a65;
+}
+
+.library-song h4 {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.library-song p {
+    font-size: 11px;
+    color: #b3b3b3;
+}
+
+
+/* =====================================================
+   5. MAIN CONTENT
+===================================================== */
+
+.menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #462717;
+    flex-shrink: 0;
+    height: 65px;
+    font-weight: bold;
+}
+
+.main {
+    min-height: 60vh;
+    overflow-y: auto;
+}
+
+.music-list {
+    padding: 10px;
+}
+
+.type {
+    margin: 10px 10px;
+}
+
+
+/* =====================================================
+   6. MUSIC CARDS
+===================================================== */
+
+.popular {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(160px, 190px);
+    gap: 15px;
+    margin: 20px 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 12px;
+}
+
+
+/* 6.1 Horizontal scrollbar */
+
+.popular::-webkit-scrollbar {
+    height: 6px;
+}
+
+.popular::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.popular::-webkit-scrollbar-thumb {
+    background: #535353;
+    border-radius: 10px;
+}
+
+.popular::-webkit-scrollbar-thumb:hover {
+    background: #1ed760;
+}
+
+
+/* 6.2 Music card */
+
+.music-card {
+    background: #222;
+    padding: 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+    cursor: pointer;
+    position: relative;
+}
+
+.music-card:hover {
+    transform: scale(1.1);
+}
+
+.cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.music-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.music-card p {
+    font-size: 13px;
+    color: #b3b3b3;
+}
+
+
+/* 6.3 Favorite button */
+
+.favorite-btn {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.75);
+    color: #aaa;
+    font-size: 17px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: 0.2s;
+}
+
+.music-card:hover .favorite-btn {
+    opacity: 1;
+}
+
+.favorite-btn.active {
+    opacity: 1;
+    color: #1ed760;
+}
+
+.favorite-btn:hover {
+    transform: scale(1.1);
+    color: #1ed760;
+}
+
+
+/* 6.4 Add to playlist button */
+
+.add-to-playlist-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background: #1ed760;
+    color: black;
+    font-size: 17px;
+    cursor: pointer;
+    opacity: 0;
+    transition: 0.2s;
+}
+
+.music-card:hover .add-to-playlist-btn {
+    opacity: 1;
+}
+
+.add-to-playlist-btn:hover {
+    transform: scale(1.1);
+    background: #3be477;
+}
+
+
+/* =====================================================
+   7. PLAYLIST
+===================================================== */
+
+/* 7.1 Playlist items in sidebar */
+
+.playlist-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.playlist-item:hover {
+    background: #282828;
+}
+
+.playlist-info {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.playlist-info h4 {
+    color: white;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.playlist-info p {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.playlist-empty {
+    color: #aaa;
+    font-size: 13px;
+    padding: 12px;
+}
+
+
+/* 7.2 Delete playlist button */
+
+.delete-playlist-btn {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 15px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+}
+
+.delete-playlist-btn:hover {
+    color: #ff5555;
+    background: #333;
+}
+
+
+/* 7.3 Playlist detail */
+
+.playlist-detail {
+    margin-top: 20px;
+    padding: 12px;
+    border-top: 1px solid #333;
+}
+
+.playlist-detail h3 {
+    color: white;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.playlist-song-count {
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+
+/* 7.4 Playlist tracks */
+
+.playlist-track {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.playlist-track:hover {
+    background: #282828;
+}
+
+.playlist-track-cover {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.playlist-track-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.playlist-track-info h4 {
+    color: white;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.playlist-track-info p {
+    color: #aaa;
+    font-size: 11px;
+}
+
+
+/* 7.5 Playlist track buttons */
+
+.playlist-play-btn,
+.playlist-remove-btn {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 17px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.playlist-play-btn:hover {
+    color: #1ed760;
+}
+
+.playlist-remove-btn:hover {
+    color: #ff5555;
+}
+
+
+/* =====================================================
+   8. FAVORITE SONGS
+===================================================== */
+
+.favorite-track {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.favorite-track:hover {
+    background: #282828;
+}
+
+.favorite-track-cover {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.favorite-track-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.favorite-track-info h4 {
+    color: white;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.favorite-track-info p {
+    color: #aaa;
+    font-size: 11px;
+}
+
+.favorite-play-btn,
+.favorite-remove-btn {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 17px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.favorite-play-btn:hover {
+    color: #1ed760;
+}
+
+.favorite-remove-btn:hover {
+    color: #ff5555;
+}
+
+.favorite-empty {
+    color: #aaa;
+    font-size: 13px;
+    padding: 12px;
+}
+
+
+/* =====================================================
+   9. MODAL
+===================================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    width: 350px;
+    padding: 25px;
+    background: #282828;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.modal-content h3 {
+    color: white;
+}
+
+.modal-content input {
+    padding: 12px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    background: #121212;
+    color: white;
+    outline: none;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.modal-buttons button {
+    padding: 9px 18px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#cancelPlaylist {
+    background: #444;
+    color: white;
+}
+
+#confirmPlaylist {
+    background: #1ed760;
+    color: black;
+}
+
+.modal-buttons button:hover {
+    transform: scale(1.05);
+}
+
+
+/* =====================================================
+   10. FOOTER LINKS
+===================================================== */
+
+.linkRelevant {
+    width: 90%;
+    display: flex;
+    justify-content: space-around;
+    border-top: 2px solid #1ed760;
+    margin: 70px auto;
+}
+
+.link {
+    width: 25%;
+    margin: 50px 25px;
+}
+
+
+/* =====================================================
+   11. MUSIC PLAYER
+===================================================== */
+
+.player {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 90px;
+    flex-shrink: 0;
+    padding: 10px 25px;
+}
+
+
+/* 11.1 Song information */
+
+.song-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 25%;
+}
+
+.song-info h4 {
+    font-size: 14px;
+}
+
+.song-info p {
+    color: #b3b3b3;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.mini-cover {
+    width: 55px;
+    height: 55px;
+    background: #267a65;
+    font-size: 25px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+
+/* 11.2 Player controls layout */
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 75%;
+}
+
+.player-center {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.player-controls {
+    width: 50%;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    padding-right: 90px;
+    gap: 25px;
+}
+
+
+/* 11.3 Play / Pause */
+
+#playBtn {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: white;
+    color: black;
+    border-radius: 50%;
+    font-size: 25px;
+    transition: transform 0.2s;
+}
+
+#playBtn:hover {
+    color: #1db954;
+    transform: scale(1.08);
+}
+
+
+/* 11.4 Player icons */
+
+.player i {
+    font-size: 25px;
+    color: white;
+    cursor: pointer;
+}
+
+.player i:hover {
+    color: #1db954;
+}
+
+.player-controls i {
+    font-size: 32px;
+    margin: 0 12px;
+}
+
+
+/* 11.5 Progress bar */
+
+.progress-container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+
+.progress-container span {
+    color: #b3b3b3;
+    font-size: 12px;
+    min-width: 35px;
+    text-align: center;
+}
+
+#progressBar {
+    flex: 1;
+    height: 5px;
+    appearance: none;
+    background: #535353;
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#progressBar::-webkit-slider-thumb {
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+}
+
+#progressBar:hover {
+    background: #1ed760;
+}
+
+
+/* 11.6 Volume and fullscreen */
+
+.volAndfScreen {
+    width: 25%;
+    display: flex;
+    justify-content: flex-end;
+    gap: 25px;
+}
+
+.volume-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 150px;
+}
+
+#volumeBtn {
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#volumeBar {
+    width: 100px;
+    height: 5px;
+    appearance: none;
+    background: #535353;
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#volumeBar::-webkit-slider-thumb {
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+}
+
+#volumeBar:hover {
+    background: #1ed760;
+}
+
+.volume-container:hover #volumeBtn {
+    color: #1ed760;
+}
+
+
+/* 11.7 Audio element */
+
+#audioPlayer {
+    display: none;
+}
