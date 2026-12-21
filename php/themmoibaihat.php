@@ -1,39 +1,53 @@
 <?php
 include("connect.php");
-    if(isset($_POST['tenBaiHat'])
-        && isset($_POST['caSi'])
-        && isset($_POST['album'])
-        && isset($_POST['theLoai'])
-        && isset($_POST['thoiLuong'])
-        && isset($_POST['ngayPhatHanh']))
-        {
-        $tenBaiHat = $_POST['tenBaiHat'];
-        $caSi = $_POST['caSi'];
-        $album = $_POST['album'];
-        $theLoai = $_POST['theLoai'];
-        $thoiLuong = $_POST['thoiLuong'];
-        $ngayPhatHanh = $_POST['ngayPhatHanh'];
-        if(!empty($tenBaiHat)
-                && !empty($caSi)
-                && !empty($album)
-                && !empty($theLoai)
-                && !empty($thoiLuong)
-                && !empty($ngayPhatHanh))
-            {
-                        
-                        $sql = "INSERT INTO `bai_hat`(`ten_bai_hat`, `ca_si_id`, `album_id`, `the_loai_id`, `thoi_luong`, `ngay_phat_hanh`)
-                        VALUES ('$tenBaiHat','$caSi','$album','$theLoai','$thoiLuong', '$ngayPhatHanh')";
 
-                        if(mysqli_query($conn, $sql)){
-            header("location: index.php?trang=baihat");
-            exit;
+if(isset($_POST['submit'])){
+
+    $tenBaiHat = $_POST['tenBaiHat'];
+    $caSi = $_POST['caSi'];
+    $album = $_POST['album'];
+    $theLoai = $_POST['theLoai'];
+    $thoiLuong = $_POST['thoiLuong'];
+    $ngayPhatHanh = $_POST['ngayPhatHanh'];
+
+    if(!empty($tenBaiHat)
+        && !empty($caSi)
+        && !empty($album)
+        && !empty($theLoai)
+        && !empty($thoiLuong)
+        && !empty($ngayPhatHanh)
+        && isset($_FILES['fileToUpload'])
+        && $_FILES['fileToUpload']['error'] == 0){
+
+        $tenFile = basename($_FILES['fileToUpload']['name']);
+
+        $duongDan = __DIR__ . "/bai_hat/" . $tenFile;
+
+        $linkNhac = "bai_hat/" . $tenFile;
+
+        if(move_uploaded_file($_FILES['fileToUpload']['tmp_name'], $duongDan)){
+
+            $sql = "INSERT INTO bai_hat
+            (ten_bai_hat, ca_si_id, album_id, the_loai_id, thoi_luong, ngay_phat_hanh, link_nhac)
+            VALUES
+            ('$tenBaiHat', '$caSi', '$album', '$theLoai', '$thoiLuong', '$ngayPhatHanh', '$linkNhac')";
+
+            if(mysqli_query($conn, $sql)){
+                header("location: index.php?trang=baihat");
+                exit;
+            }
+            else{
+                echo "Lỗi SQL: " . mysqli_error($conn);
+            }
+
         }
         else{
-            echo "Thêm bài hát không thành công!";
+            echo "Upload file thất bại!";
         }
+
     }
     else{
-        echo "Vui lòng nhập đầy đủ thông tin!";
+        echo "Vui lòng nhập đầy đủ thông tin và chọn file MP3!";
     }
 }
 ?>
@@ -118,10 +132,20 @@ include("connect.php");
             <p>Ngày phát hành</p>
             <input name="ngayPhatHanh" type="date">
         </div>
+        <div>
+        <p>Link nhạc (MP3)</p>
+        <input name="fileToUpload"
+            type="file"
+            accept=".mp3"
+            required>
+    </div>
 
         <div>
             <button name="submit" type="submit">Thêm</button>
         </div>
+
+        <div>
+</div>
 
     </form>
 </body>

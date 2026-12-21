@@ -38,6 +38,7 @@
             <th>Thuộc thể loại</th>
             <th>Thời lượng(giây)</th>
             <th>Ngày phát hành</th>
+            <th>Link nhạc</th>
             <th>Chức năng</th>
         </tr>
         <?php
@@ -61,6 +62,7 @@
             <td><?php echo $row['ten_the_loai'] ?></td>
             <td><?php echo $row['thoi_luong'] ?></td>
             <td><?php echo $row['ngay_phat_hanh'] ?></td>
+            <td><?php echo $row['link_nhac'] ?></td>
             <td>
                 <a href="index.php?trang=capnhatbaihat&id=<?php echo $row['id'] ?>">Cập nhật</a>
                 <a class="xoa" href="index.php?trang=xoabaihat&id=<?php echo $row['id'] ?>">Xóa</a>

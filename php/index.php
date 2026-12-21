@@ -46,8 +46,6 @@
             <li><a href="index.php?trang=casi">Ca sĩ</a></li>
             <li><a href="index.php?trang=album">Album</a></li>
             <li><a href="index.php?trang=theloai">Thể loại</a></li>
-            <li><a href="index.php?trang=yeuthich">Yêu thích</a></li>
-            <li><a href="index.php?trang=playlist">Playlist</a></li>
             <li><a href="index.php?trang=dangxuat">Đăng xuất</a></li>
         </ul>
     </nav>
@@ -113,12 +111,6 @@
                     break;
                 case "xoatheloai":
                     include("xoatheloai.php");
-                    break;
-                case "yeuthich":
-                    include("yeuthich.php");
-                    break;
-                case "playlist":
-                    include("playlist.php");
                     break;
                 
                 case "dangxuat":

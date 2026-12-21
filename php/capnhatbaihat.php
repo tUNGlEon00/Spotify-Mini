@@ -17,6 +17,24 @@ include('connect.php');
         $theLoai = $_POST['theLoai'];
         $thoiLuong = $_POST['thoiLuong'];
         $ngayPhatHanh = $_POST['ngayPhatHanh'];
+        $linkNhac = $taiKhoan['link_nhac'];
+        if(isset($_FILES['fileToUpload'])
+        && $_FILES['fileToUpload']['error'] == 0){
+
+        $tenFile = basename($_FILES['fileToUpload']['name']);
+
+        $duongDan = __DIR__ . "/bai_hat/" . $tenFile;
+
+        $linkNhac = "bai_hat/" . $tenFile;
+
+        if(!move_uploaded_file(
+            $_FILES['fileToUpload']['tmp_name'],
+            $duongDan
+        )){
+            echo "Upload file thất bại!";
+            exit;
+        }
+    }
         if(!empty($tenBaiHat)
                 && !empty($caSi)
                 && !empty($album)
@@ -25,7 +43,7 @@ include('connect.php');
                 && !empty($ngayPhatHanh))
             {
                 $sql = "UPDATE `bai_hat` 
-                SET `ten_bai_hat`='$tenBaiHat',`ca_si_id`='$caSi',`album_id`='$album',`the_loai_id`='$theLoai',`thoi_luong`='$thoiLuong',`ngay_phat_hanh`='$ngayPhatHanh'
+                SET `ten_bai_hat`='$tenBaiHat',`ca_si_id`='$caSi',`album_id`='$album',`the_loai_id`='$theLoai',`thoi_luong`='$thoiLuong',`ngay_phat_hanh`='$ngayPhatHanh',`link_nhac`='$linkNhac'
                 WHERE `id`='$id'";
                 
                 if(mysqli_query($conn, $sql)){
@@ -49,7 +67,9 @@ include('connect.php');
 </head>
 <body>
     <h1>Cập nhật bài hát</h1>
-    <form action="index.php?trang=capnhatbaihat&id=<?php echo $id ?>" method="POST">
+    <form action="index.php?trang=capnhatbaihat&id=<?php echo $id ?>"
+    method="POST"
+    enctype="multipart/form-data">
         <div>
             <p>Tên bài hát</p>
             <input name="tenBaiHat" type="text"
@@ -111,6 +131,13 @@ include('connect.php');
         <div>
             <p>Ngày phát hành</p>
             <input name="ngayPhatHanh" type="date">
+        </div>
+
+        <div>
+    <p>Chọn nhạc mới (MP3)</p>
+    <input name="fileToUpload"
+            type="file"
+            accept=".mp3,audio/mpeg">
         </div>
             <button>Cập Nhật</button>
         </div>
